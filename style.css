@@ -1,0 +1,195 @@
+:root {
+  --bg: #0f172a;
+  --card: #1e293b;
+  --card-hover: #334155;
+  --text: #f8fafc;
+  --muted: #94a3b8;
+  --accent: #22d3ee;
+  --accent-dark: #0891b2;
+  --success: #34d399;
+  --danger: #f87171;
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; margin: 0; padding: 0; }
+
+html, body {
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, system-ui, "Segoe UI", sans-serif;
+  overflow: hidden;
+}
+
+/* ---- Écrans ---- */
+.screen { display: none; flex-direction: column; height: 100%; }
+.screen.active { display: flex; }
+
+/* ---- Header ---- */
+header {
+  text-align: center;
+  padding: max(12px, env(safe-area-inset-top)) 16px 8px;
+  position: relative;
+}
+header h1 { font-size: 1.25rem; margin: 4px 0; }
+header span { color: var(--muted); font-size: .85rem; }
+
+.btn-icon {
+  position: absolute; right: 12px; top: max(14px, env(safe-area-inset-top));
+  background: none; border: none; color: var(--muted); font-size: 1.4rem;
+  cursor: pointer; padding: 4px 8px;
+}
+.btn-icon:active { color: var(--text); }
+
+/* ---- Accueil ---- */
+#home { justify-content: center; gap: 16px; padding: 24px; }
+#home header { padding-top: max(40px, env(safe-area-inset-top)); }
+#home h1 { font-size: 1.8rem; }
+
+.card {
+  background: var(--card);
+  border-radius: 16px;
+  padding: 20px;
+  text-align: center;
+}
+.card h2 { font-size: 1rem; color: var(--muted); margin-bottom: 8px; }
+.card p { font-size: 1.1rem; color: var(--accent); font-weight: 600; }
+
+/* ---- Grille mosaïque 3×3 ---- */
+/*
+  3 lignes = 3 boucles (rounds)
+  3 colonnes = les 3 exercices choisis
+
+  Ligne 1 (rond 1) : [Exo A] [Exo B] [Exo C]
+  Ligne 2 (round 2) : [Exo A] [Exo B] [Exo C]
+  Ligne 3 (round 3) : [Exo A] [Exo B] [Exo C]
+*/
+.grid {
+  flex: 1;
+  display: grid;
+  grid-template-rows: repeat(3, 1fr);
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  padding: 8px 12px;
+  min-height: 0;
+}
+
+.cell {
+  background: var(--card);
+  border-radius: 10px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  border: 2px solid transparent;
+  transition: border-color .3s, box-shadow .3s;
+}
+.cell.active {
+  border-color: var(--accent);
+  box-shadow: 0 0 10px rgba(34, 211, 238, .35);
+}
+.cell.done {
+  border-color: var(--success);
+  opacity: .55;
+}
+
+.cell img {
+  width: 100%;
+  flex: 1;
+  object-fit: contain;
+  display: block;
+}
+
+.cell .cell-info {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  background: linear-gradient(transparent, rgba(15, 23, 42, .92));
+  padding: 14px 6px 6px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+.cell .cell-name {
+  font-size: .6rem;
+  font-weight: 600;
+  line-height: 1.15;
+  max-width: 55%;
+}
+.cell .cell-reps {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.cell .cell-reps small {
+  font-size: .55em;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.cell .cell-tip {
+  position: absolute;
+  top: 4px; left: 4px; right: 4px;
+  background: rgba(15, 23, 42, .82);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  border-radius: 6px;
+  padding: 4px 6px;
+  font-size: .55rem;
+  color: var(--muted);
+  text-align: center;
+  opacity: 0;
+  transition: opacity .2s;
+  pointer-events: none;
+  line-height: 1.2;
+}
+.cell:active .cell-tip,
+.cell.show-tip .cell-tip {
+  opacity: 1;
+}
+
+/* Cellule sans image */
+.cell .fallback {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 8px;
+  font-size: .65rem;
+  color: var(--muted);
+  white-space: pre-line;
+}
+
+/* ---- Contrôles ---- */
+#controls {
+  padding: 12px 16px max(16px, env(safe-area-inset-bottom));
+  display: flex;
+  gap: 10px;
+}
+
+.btn-primary {
+  flex: 1;
+  padding: 14px;
+  border: none;
+  border-radius: 14px;
+  background: var(--accent-dark);
+  color: var(--text);
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .2s;
+}
+.btn-primary:active { background: var(--accent); color: var(--bg); }
+.btn-primary:disabled { opacity: .4; cursor: default; }
+
+/* ---- Écran de fin ---- */
+#done { justify-content: center; align-items: center; gap: 16px; padding: 24px; }
+.done-content { text-align: center; }
+.done-content h1 { font-size: 1.6rem; margin-bottom: 8px; }
+.done-content p { color: var(--muted); margin-bottom: 16px; }
+
+/* ---- Responsive ---- */
+@media (min-width: 500px) {
+  .grid { max-width: 480px; margin: 0 auto; }
+}
